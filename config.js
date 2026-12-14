@@ -1,7 +1,7 @@
 // ===== এই ফাইলে শুধু নিচের মানগুলো বদলাবেন =====
 window.APP_CONFIG = {
   // Apps Script ওয়েব অ্যাপের লিংক (Deploy করার পর যে /exec লিংক পাবেন)
-  SCRIPT_URL: "PASTE_YOUR_WEB_APP_URL_HERE",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbziVm7p2tU51DlkvCCeDToobgvTLK4ecU4VA7DWHA7DxeOdclQyGVhxD9FmtMfVX_8qGQ/exec",
 
   TITLE: "অনুষ্ঠানের ছবি জমা দিন",
   SUBTITLE: "ইউনিয়ন ও মসজিদ বেছে নিন, নিজের নাম লিখে অনুষ্ঠানের ছবি আপলোড করুন।",
