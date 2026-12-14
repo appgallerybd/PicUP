@@ -3,54 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06303a">
+<meta name="theme-color" content="#052e26">
 <title>ছবি জমা দিন</title>
-
-<!-- সোলাইমান লিপি: CDN (GitHub নয়) -->
-<link rel="preconnect" href="https://fonts.maateen.me" crossorigin>
-<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
-<!-- শুধু বিসমিল্লাহর আরবি লেখার জন্য (সোলাইমান লিপিতে আরবি গ্লিফ নেই) -->
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
-<style>
-@font-face{font-family:"SolaimanLipi";font-display:swap;src:local("SolaimanLipi"),local("Solaiman Lipi"),url("https://fonts.maateen.me/solaiman-lipi/SolaimanLipi.woff2") format("woff2"),url("https://fonts.maateen.me/solaiman-lipi/SolaimanLipi.ttf") format("truetype")}
-</style>
+<link rel="preload" href="fonts/SolaimanLipi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<header class="hero">
+  <div class="hero-in">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+    </div>
+    <h1 id="title"></h1>
+    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p id="subtitle"></p>
+  </div>
+</header>
 
 <main class="wrap">
-  <div class="topbar">
-    <button class="guide-btn" id="guideBtn" type="button" aria-label="ইউজার ম্যানুয়াল" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.2C10.4 6.8 8 6.3 4.5 6.5v11.500c3.500-.2 5.900.3 7.500 1.700 1.600-1.400 4-1.900 7.500-1.700V6.500c-3.500-.2-5.900.3-7.500 1.700z"/><path d="M12 8.200v11.500"/><path class="spark" d="M19.500 1.500l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor" stroke-width="1"/></svg>
-    </button>
-  </div>
-
-  <header class="hero">
-    <div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-    <span class="rule" aria-hidden="true"></span>
-    <!-- app.js এই দুটি এলিমেন্ট খোঁজে, তাই লুকিয়ে রাখা হয়েছে -->
-    <h1 id="title" hidden></h1>
-    <p id="subtitle" hidden></p>
-  </header>
-
   <section class="card" id="formView">
+
+    <div class="step"><span class="no">১</span><h3>আপনার মসজিদ</h3></div>
     <div class="field">
-      <label for="union"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>ইউনিয়ন / পৌরসভা</label>
-      <div class="sel"><select id="union"><option value="">ইউনিয়ন বেছে নিন</option></select></div>
+      <label for="union">ইউনিয়ন / পৌরসভা</label>
+      <div class="ctl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <select id="union"><option value="">ইউনিয়ন বেছে নিন</option></select>
+      </div>
     </div>
     <div class="field">
-      <label for="mosque"><svg viewBox="0 0 24 24"><path d="M12 2.5c1.6 2 2.2 3 2.2 4.4a2.2 2.2 0 0 1-4.4 0C9.8 5.500 10.400 4.500 12 2.500z"/><path d="M5 21v-7.500a7 7 0 0 1 14 0V21M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg>মসজিদের নাম</label>
-      <div class="sel"><select id="mosque" disabled><option value="">প্রথমে ইউনিয়ন বেছে নিন</option></select></div>
-    </div>
-    <div class="field">
-      <label for="name"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>আপনার নাম</label>
-      <input id="name" type="text" autocomplete="name" placeholder="যেমন: মুহাম্মদ আবদুল্লাহ" maxlength="60">
+      <label for="mosque">মসজিদের নাম</label>
+      <div class="ctl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 1.8 3 2.4 3 4.5S13.7 10 12 10 9 9.6 9 7.5 10.5 4.8 12 3z"/><path d="M5 21V13l2-1.5V10M19 21V13l-2-1.5V10M5 21h14M9 21v-4a3 3 0 0 1 6 0v4"/></svg>
+        <select id="mosque" disabled><option value="">প্রথমে ইউনিয়ন বেছে নিন</option></select>
+      </div>
     </div>
 
+    <div class="step"><span class="no">২</span><h3>আপনার পরিচয়</h3></div>
+    <div class="field">
+      <label for="name">আপনার নাম</label>
+      <div class="ctl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <input id="name" type="text" autocomplete="name" placeholder="যেমন: মুহাম্মদ আবদুল্লাহ" maxlength="60">
+      </div>
+    </div>
+
+    <div class="step"><span class="no">৩</span><h3>ছবি বাছাই</h3></div>
     <label class="drop" for="file" id="drop">
-      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L7.500 9.500M12 5l4.500 4.500"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
-      <strong>ছবি বাছাই করুন</strong>
+      <span class="drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+      <strong>ছবি বাছাই করতে ট্যাপ করুন</strong>
       <small>একসাথে একাধিক ছবি বাছাই করা যাবে</small>
     </label>
     <input class="sr" id="file" type="file" accept="image/*" multiple>
@@ -63,70 +64,26 @@
       <p id="progText"></p>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <button class="btn" id="send" type="button" disabled><span>আপলোড করুন</span></button>
+    <button class="btn" id="send" type="button" disabled>আপলোড করুন</button>
   </section>
 
   <section class="card done" id="doneView" hidden>
-    <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg>
+    <div class="ring">
+      <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg>
+    </div>
     <h2>আপলোড সম্পন্ন হয়েছে</h2>
     <p id="doneText"></p>
-    <button class="btn ghost" id="again" type="button"><span>আরও ছবি পাঠান</span></button>
+    <button class="btn ghost" id="again" type="button">আরও ছবি পাঠান</button>
   </section>
 
-  <footer>আপনার ছবি নিরাপদে সংরক্ষিত হচ্ছে। কোনো লগইনের প্রয়োজন নেই।</footer>
+  <ul class="trust">
+    <li>লগইন ছাড়াই</li>
+    <li>নিরাপদ সংরক্ষণ</li>
+    <li>দ্রুত আপলোড</li>
+  </ul>
 </main>
-
-<!-- ইউজার ম্যানুয়াল -->
-<div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
-  <div class="scrim" data-close></div>
-  <div class="sheet">
-    <div class="sheet-head">
-      <h2 id="gTitle">ছবি আপলোডের নির্দেশিকা</h2>
-      <button class="x" type="button" data-close aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <ol class="steps">
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>ইউনিয়ন বেছে নিন</b><p>তালিকা থেকে আপনার ইউনিয়ন বা পৌরসভা নির্বাচন করুন।</p></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.500c1.600 2 2.200 3 2.200 4.400a2.200 2.200 0 0 1-4.400 0C9.800 5.500 10.400 4.500 12 2.500z"/><path d="M5 21v-7.500a7 7 0 0 1 14 0V21M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span><div><b>মসজিদ নির্বাচন করুন</b><p>ইউনিয়ন বাছাইয়ের পর মসজিদের তালিকা চালু হবে।</p></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>নিজের নাম লিখুন</b><p>যিনি ছবি পাঠাচ্ছেন, তাঁর পূর্ণ নাম লিখুন।</p></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.600-2.200h6.800L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.600"/></svg></span><div><b>স্পষ্ট ছবি তুলুন</b><p>পর্যাপ্ত আলোতে ছবি তুলুন। ছবি যেন ঝাপসা না হয়।</p></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V5m0 0L7.500 9.500M12 5l4.500 4.500"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><div><b>ছবি বাছাই ও আপলোড</b><p>একসাথে একাধিক ছবি বাছাই করে “আপলোড করুন” চাপুন।</p></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><b>সম্পন্নের বার্তা দেখুন</b><p>আপলোড শেষ হলে নিশ্চিতকরণ বার্তা আসবে। শেষ না হওয়া পর্যন্ত পেজ বন্ধ করবেন না।</p></div></li>
-    </ol>
-    <button class="btn" type="button" data-close><span>বুঝেছি</span></button>
-  </div>
-</div>
-
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
-<script>
-/* ইউনিয়নের তালিকা নির্দিষ্ট ক্রমে সাজানো (data.js-এর ক্রম যা-ই হোক) */
-(function(){
-  var ORDER=["লোহাগড়া পৌরসভা","নলদী","লাহুড়িয়া","শালনগর","নোয়াগ্রাম","লক্ষিপাশা","জয়পুর","লোহাগড়া","দিঘলিয়া","মল্লিকপুর","কোটাকোল","ইতনা","কাশিপুর"];
-  var sel=document.getElementById("union");
-  function rank(t){t=t.trim();var i=ORDER.indexOf(t);if(i>-1)return i;
-    for(var k=ORDER.length-1;k>=0;k--){if(k!==0&&t.indexOf(ORDER[k])>-1&&t.indexOf("পৌর")<0)return k;}
-    return t.indexOf("পৌর")>-1?0:99;}
-  function sortUnions(){
-    var opts=Array.prototype.slice.call(sel.options),head=opts.filter(function(o){return !o.value;}),rest=opts.filter(function(o){return o.value;});
-    var sorted=rest.slice().sort(function(a,b){return rank(a.textContent)-rank(b.textContent);});
-    if(sorted.every(function(o,i){return o===rest[i];}))return;
-    var v=sel.value;mo.disconnect();
-    head.concat(sorted).forEach(function(o){sel.appendChild(o);});
-    sel.value=v;mo.observe(sel,{childList:true});
-  }
-  var mo=new MutationObserver(sortUnions);mo.observe(sel,{childList:true});sortUnions();
-})();
-
-/* ইউজার ম্যানুয়াল পপআপ */
-(function(){
-  var m=document.getElementById("guide"),b=document.getElementById("guideBtn"),t;
-  function open(){clearTimeout(t);m.hidden=false;requestAnimationFrame(function(){m.classList.add("on");});document.body.style.overflow="hidden";}
-  function close(){m.classList.remove("on");document.body.style.overflow="";t=setTimeout(function(){m.hidden=true;},350);b.focus();}
-  b.addEventListener("click",open);
-  m.addEventListener("click",function(e){if(e.target.closest("[data-close]"))close();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close();});
-})();
-</script>
 </body>
 </html>
