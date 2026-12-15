@@ -5,8 +5,6 @@
   const rnd = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   let items = [], busy = false;
 
-  $("title").textContent = C.TITLE;
-  $("subtitle").textContent = C.SUBTITLE;
   const DATA = window.MOSQUE_DATA || [];
   const uSel = $("union"), mSel = $("mosque");
   const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t || v; return o; };
@@ -14,8 +12,8 @@
   function fillMosques(u, keep) {
     mSel.innerHTML = "";
     const g = DATA.find(x => x.union === u);
-    if (!g) { mSel.appendChild(opt("", "প্রথমে ইউনিয়ন বেছে নিন")); mSel.disabled = true; return; }
-    mSel.appendChild(opt("", `মসজিদ বেছে নিন (${bn(g.mosques.length)}টি)`));
+    if (!g) { mSel.appendChild(opt("", "আপনার মসজিদ নির্বাচন করুন")); mSel.disabled = true; return; }
+    mSel.appendChild(opt("", "আপনার মসজিদ নির্বাচন করুন"));
     g.mosques.forEach(m => mSel.appendChild(opt(m)));
     mSel.disabled = false;
     if (keep && g.mosques.indexOf(keep) > -1) mSel.value = keep;
@@ -58,8 +56,11 @@
     });
     const failed = items.some(i => i.status === "fail");
     $("meta").textContent = items.length ? `${bn(items.length)}টি ছবি বাছাই করা হয়েছে` : "";
-    $("send").disabled = busy || !items.length;
-    $("send").textContent = busy ? "আপলোড হচ্ছে…" : failed ? "আবার চেষ্টা করুন" : "আপলোড করুন";
+    const btn = $("send"), wasOff = btn.disabled;
+    btn.disabled = busy || !items.length;
+    btn.classList.toggle("busy", busy);
+    $("sendLabel").textContent = busy ? "আপলোড হচ্ছে…" : failed ? "আবার চেষ্টা করুন" : "আপলোড করুন";
+    if (wasOff && !btn.disabled) { btn.classList.remove("rv"); void btn.offsetWidth; btn.classList.add("rv"); }
   }
 
   // ছবি ছোট (কম্প্রেস) করা: দ্রুত আপলোড + কম স্টোরেজ
@@ -156,5 +157,13 @@
   ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
   dz.addEventListener("drop", e => addFiles(Array.from(e.dataTransfer.files)));
   window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+  // নির্দেশিকা পপ-আপ
+  const modal = $("guide"), hb = $("helpBtn");
+  const openG = () => { modal.hidden = false; document.body.classList.add("lock"); $("closeG").focus(); };
+  const closeG = () => { modal.hidden = true; document.body.classList.remove("lock"); hb.focus(); };
+  hb.addEventListener("click", openG);
+  $("closeG").addEventListener("click", closeG);
+  modal.addEventListener("click", e => { if (e.target === modal) closeG(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeG(); });
   render();
 })();
